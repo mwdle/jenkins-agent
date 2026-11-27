@@ -1,4 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>lab/renovate-config"]
+  "extends": ["local>lab/renovate-config"],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "jenkins/inbound-agent",
+        "docker.io/jenkins/inbound-agent"
+      ],
+      "versioning": "regex:^(?<major>\\d+)[\\w.]+?-(?<minor>\\d+)-(?<compatibility>\\w+)$"
+    }
+  ]
 }
